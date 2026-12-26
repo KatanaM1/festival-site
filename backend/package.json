@@ -1,12 +1,12 @@
 {
   "name": "festival-backend",
-"scripts": {
-  "dev": "tsx watch --env-file=.env src/index.ts",
-  "build": "tsc",
-  "start": "node --env-file=.env dist/index.js",
-  "prisma:push": "prisma db push",
-  "make-thumbs": "tsx src/scripts/make-thumbs.ts"
-},
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "build": "tsc",
+    "start": "node --env-file=.env dist/index.js",
+    "prisma:push": "prisma db push",
+    "make-thumbs": "tsx src/scripts/make-thumbs.ts"
+  },
   "dependencies": {
     "@prisma/client": "^6.0.0",
     "cookie-parser": "^1.4.7",
@@ -14,7 +14,8 @@
     "express": "^4.21.0",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",

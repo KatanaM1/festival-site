@@ -5,6 +5,7 @@ import fs from 'fs'
 import { requireAuth } from '../middleware/auth'
 import { createImageVariants } from '../services/imageService'
 import { UPLOAD_DIR } from '../config'
+import { AppError } from '../utils/AppError'
 
 const router = Router()
 
@@ -35,7 +36,7 @@ const fileFilter = (req: any, file: Express.Multer.File, cb: any) => {
   ) {
     return cb(null, true)
   }
-  cb(new Error(`Недопустимый файл: ${file.originalname}`))
+  cb(new AppError(400, 'INVALID_FILE_TYPE', `Недопустимый файл: ${file.originalname}`))
 }
 
 const upload = multer({
@@ -44,26 +45,27 @@ const upload = multer({
   fileFilter,
 })
 
-router.post('/', requireAuth, (req, res) => {
+router.post('/', requireAuth, (req, res, next) => {
   upload.single('file')(req, res, async (err) => {
     if (err) {
       if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
-        return res
-          .status(400)
-          .json({ error: 'Файл слишком большой. Максимум 20 МБ.' })
+        return next(
+          new AppError(400, 'FILE_TOO_LARGE', 'Файл слишком большой. Максимум 20 МБ.')
+        )
       }
-      return res.status(400).json({ error: err.message || 'Upload failed' })
+      if (err instanceof AppError) return next(err)
+      return next(new AppError(400, 'UPLOAD_ERROR', err.message || 'Upload failed'))
     }
+
     if (!req.file) {
-      return res.status(400).json({ error: 'No file uploaded' })
+      return next(new AppError(400, 'NO_FILE', 'No file uploaded'))
     }
 
     try {
       const variants = await createImageVariants(req.file)
       res.json({ url: variants.fullUrl, thumbnailUrl: variants.thumbnailUrl })
-    } catch (error: any) {
-      console.error('Image processing error:', error)
-      res.status(500).json({ error: 'Ошибка обработки изображения' })
+    } catch (error) {
+      next(error)
     }
   })
 })

@@ -6,7 +6,8 @@ import contentRouter from './routes/content'
 import headlinersRouter from './routes/headliners'
 import uploadRouter from './routes/upload'
 import authRouter from './routes/auth'
-import galleryRouter from './routes/gallery' // <-- Импорт
+import galleryRouter from './routes/gallery'
+import { errorHandler } from './middleware/errorHandler'
 
 const app = express()
 const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,http://localhost:5174').split(',').map(s => s.trim())
@@ -23,6 +24,7 @@ app.use('/api/content', contentRouter)
 app.use('/api/headliners', headlinersRouter)
 app.use('/api/gallery', galleryRouter) // <-- Подключение
 app.use('/api/upload', uploadRouter)
+app.use(errorHandler)
 
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => console.log(`Backend running on port ${PORT}`))
