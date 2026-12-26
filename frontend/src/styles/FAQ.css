@@ -1,0 +1,32 @@
+.faq-section {
+  padding: clamp(60px, 10vw, 100px) 0;
+  background: #000;
+}
+
+.faq-list {
+  margin-top: clamp(30px, 5vw, 50px);
+  max-width: 800px;
+  border-radius: 16px;
+}
+
+.faq-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(15px, 3vw, 25px) 0;
+  border-bottom: 1px solid #222;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.faq-item:hover {
+  color: var(--accent-red);
+}
+
+.faq-item .plus {
+  color: var(--accent-red);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+}

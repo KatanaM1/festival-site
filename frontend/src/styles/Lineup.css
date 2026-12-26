@@ -1,0 +1,335 @@
+.lineup-section {
+  padding: clamp(60px, 10vw, 100px) 0;
+  position: relative;
+  background-color: var(--bg-color); 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden; 
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(232, 74, 46, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(226, 212, 186, 0.05) 0%, transparent 40%);
+}
+
+.lineup-watermark {
+  position: absolute;
+  top: 5%;
+  right: -5%;
+  font-family: var(--font-heading);
+  font-size: clamp(15rem, 30vw, 35rem);
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.02);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.lineup-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(20px, 3vw, 30px);
+  
+  background: var(--metal-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  
+  filter: drop-shadow(3px 3px 0px #000000);
+}
+
+.mt-60 {
+  margin-top: clamp(40px, 6vw, 60px);
+}
+
+/* ============ ХЕДЛАЙНЕРЫ ============ */
+.headliners-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.5vw, 30px);
+  width: 100%;
+  align-items: stretch;
+}
+
+.headliner-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(252, 243, 227, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.headliner-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-25deg);
+  transition: left 1.2s ease-in-out;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.headliner-card:hover::after {
+  left: 150%;
+}
+
+.headliner-card:hover {
+  border-color: #E2D4BA;
+  transform: translateY(-5px);
+}
+
+.card-image-wrapper {
+  position: relative;
+  aspect-ratio: 15 / 16; 
+  overflow: hidden;
+}
+
+.card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.headliner-card:hover .card-image-wrapper img {
+  transform: scale(1.05);
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(12, 34, 33, 1) 0%, transparent 100%);
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: #fff;
+  background: var(--accent-orange);
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-family: var(--font-main);
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.card-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-top: 5px;
+  line-height: 1;
+  background: var(--metal-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 0px #000000);
+}
+
+.card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-btn {
+  background: transparent;
+  border: 1px solid rgba(252, 243, 227, 0.3);
+  color: var(--text-main);
+  padding: 12px 20px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  margin-top: auto;
+  transition: all 0.3s;
+}
+
+.card-btn:hover {
+  border-color: var(--accent-orange);
+  background: var(--accent-orange);
+  color: #fff;
+}
+
+/* ============ ПОЛНЫЙ ЛАЙНАП (Десктоп) ============ */
+.full-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: clamp(10px, 2vw, 20px);
+  width: 100%;
+}
+
+.full-card {
+  position: relative;
+  aspect-ratio: 1/1;
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(252, 243, 227, 0.1);
+  transition: all 0.3s;
+}
+
+.full-card:hover {
+  border-color: #E2D4BA;
+  transform: translateY(-3px);
+}
+
+.full-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.full-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to top, rgba(12, 34, 33, 0.95), transparent);
+}
+
+.full-card-content h4 {
+  font-size: 1.1rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-right: 10px;
+  color: var(--text-main);
+}
+
+.round-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--text-main);
+  background: transparent;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.round-btn:hover {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+}
+
+.no-image {
+  width: 100%;
+  height: 100%;
+  background-color: #112d2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  min-height: 100%;
+}
+
+/* ============ МОБИЛЬНАЯ ВЕРСИЯ ============ */
+@media (max-width: 768px) {
+  /* Хедлайнеры — свайп */
+  .headliners-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding-bottom: 15px;
+    padding-right: 20px;
+    scrollbar-width: none;
+  }
+  
+  .headliners-grid::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .headliner-card {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+  
+  .card-desc {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .lineup-watermark {
+    font-size: 12rem;
+    top: 2%;
+    right: -10%;
+  }
+
+  /* ПОЛНЫЙ ЛАЙНАП — принудительно 2 колонки на телефоне */
+  .full-lineup-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+    gap: 10px; /* Чуть меньше отступ */
+  }
+
+  /* Уменьшаем текст и кнопку внутри карточек, чтобы влезало в 2 колонки */
+  .full-card-content {
+    padding: 8px;
+  }
+
+  .full-card-content h4 {
+    font-size: 0.8rem; /* Меньше шрифт */
+    padding-right: 4px;
+  }
+
+  .round-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+}

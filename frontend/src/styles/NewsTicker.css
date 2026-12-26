@@ -1,0 +1,46 @@
+.news-ticker {
+  width: 100%;
+  background: var(--accent-orange);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 100;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused; /* Останавливается при наведении на ПК */
+}
+
+.ticker-item {
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .news-ticker {
+    font-size: 0.75rem;
+    padding: 8px 0;
+  }
+  .ticker-track {
+    animation-duration: 15s;
+  }
+  .ticker-item {
+    padding: 0 1rem;
+  }
+}

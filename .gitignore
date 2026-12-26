@@ -1,0 +1,33 @@
+# Зависимости
+node_modules/
+**/node_modules/
+
+# Сборка
+dist/
+build/
+**/dist/
+**/build/
+
+# Логи
+*.log
+npm-debug.log*
+
+# Окружение 
+.env
+.env.*
+**/.env
+**/.env.*
+
+# База данных 
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Загруженные файлы 
+uploads/
+**/uploads/
+
+# IDE
+.vscode/
+.idea/

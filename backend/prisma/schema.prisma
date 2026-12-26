@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SiteContent {
+  id                 String   @id @default(cuid())
+  heroTitle          String
+  heroSubtitle       String
+  heroImageUrl       String
+  eventDateText      String?
+  eventDateTimestamp String?
+  aboutTitle         String?
+  aboutDescription   String?
+  aboutImages        String?
+  streamUrl          String?
+  streamActive       Boolean  @default(false)
+  announcementText   String?
+  announcementActive Boolean  @default(false)
+  updatedAt          DateTime @updatedAt
+}
+
+model Headliner {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  imageUrl    String?
+  order       Int      @default(0)
+  isHeadliner Boolean  @default(false) 
+  createdAt   DateTime @default(now())
+}
+
+model GalleryImage {
+  id           String   @id @default(cuid())
+  url          String
+  thumbnailUrl String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+}

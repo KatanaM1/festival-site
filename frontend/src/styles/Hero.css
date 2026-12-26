@@ -1,0 +1,159 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(80px, 15vh, 120px);
+  padding-bottom: clamp(40px, 10vh, 80px);
+  overflow: hidden; 
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12,34,33,0.95) 0%, rgba(12,34,33,0.6) 50%, rgba(12,34,33,0.9) 100%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15vh; 
+  background: linear-gradient(to top, var(--bg-color) 0%, rgba(12, 34, 33, 0) 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 10; 
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 clamp(15px, 4vw, 40px);
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--text-main);
+  padding: clamp(6px, 1vw, 8px) clamp(12px, 2vw, 16px);
+  border-radius: 50px;
+  margin-bottom: clamp(20px, 4vw, 30px);
+  color: var(--text-main);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-orange);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ИСПРАВЛЕНИЕ ПЕРЕНОСОВ */
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 7rem); /* Немного уменьшили минимальный размер для мобилок */
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: clamp(20px, 4vw, 40px);
+  
+  background: var(--metal-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  
+  filter: drop-shadow(4px 4px 0px #000000);
+  
+  /* Уважаем переносы строк из админки (Enter) и не ломаем слова без надобности */
+  white-space: pre-line;
+  word-break: normal;
+  overflow-wrap: break-word; /* Разрешаем перенос только если слово реально не влезает целиком */
+}
+
+.hero-date {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+  margin-bottom: 10px;
+  color: var(--accent-orange); 
+}
+
+.hero-location {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--text-main);
+  margin-bottom: clamp(20px, 4vw, 40px);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  gap: clamp(10px, 2vw, 20px);
+  margin-bottom: clamp(30px, 6vw, 60px);
+  flex-wrap: wrap;
+}
+
+.countdown-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.countdown-grid {
+  display: flex;
+  gap: clamp(8px, 2vw, 15px);
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(252, 243, 227, 0.2);
+  padding: clamp(10px, 2vw, 15px) clamp(15px, 3vw, 25px);
+  min-width: clamp(75px, 15vw, 100px);
+  border-radius: 8px;
+}
+
+.countdown-item .num {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-main);
+}
+
+.countdown-item .label {
+  font-size: clamp(0.6rem, 1.2vw, 0.7rem);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.countdown-item.red-text .num {
+  color: var(--accent-orange);
+}
+
+.countdown-item.red-text {
+  border-color: var(--accent-orange);
+  background: rgba(232, 74, 46, 0.1);
+}

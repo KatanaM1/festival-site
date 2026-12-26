@@ -1,0 +1,26 @@
+.floating-bar {
+  position: fixed;
+  bottom: clamp(10px, 2vh, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+}
+
+.floating-bar .btn-red {
+  padding: clamp(0.8rem, 2vw, 1rem) clamp(1.5rem, 5vw, 3rem);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  box-shadow: 0 12px 40px rgba(227, 30, 36, 0.5);
+}
+
+@media (max-width: 768px) {
+  .floating-bar {
+    width: calc(100% - 30px);
+  }
+  .floating-bar .btn-red {
+    width: 100%;
+  }
+}
