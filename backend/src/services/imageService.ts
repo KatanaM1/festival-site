@@ -19,6 +19,9 @@ export async function createImageVariants(
   const fullPath = path.join(UPLOAD_DIR, fullFilename)
   const thumbPath = path.join(UPLOAD_DIR, thumbFilename)
 
+  let fullCreated = false
+  let thumbCreated = false
+
   try {
     const meta = await sharp(file.path, { failOn: 'none' }).metadata()
     console.log(
@@ -30,26 +33,29 @@ export async function createImageVariants(
       .resize(1920, null, { withoutEnlargement: true })
       .jpeg({ quality: 85, mozjpeg: true })
       .toFile(fullPath)
+    fullCreated = true
 
     await sharp(file.path, { failOn: 'none' })
       .rotate()
       .resize(400, 400, { fit: 'cover' })
       .jpeg({ quality: 80, mozjpeg: true })
       .toFile(thumbPath)
+    thumbCreated = true
 
     return {
       fullUrl: `${UPLOAD_URL_PREFIX}/${fullFilename}`,
       thumbnailUrl: `${UPLOAD_URL_PREFIX}/${thumbFilename}`,
     }
+  } catch (err) {
+    // Компенсация: если что-то упало — удаляем всё, что успели создать
+    if (fullCreated) await fs.promises.unlink(fullPath).catch(() => {})
+    if (thumbCreated) await fs.promises.unlink(thumbPath).catch(() => {})
+    throw err
   } finally {
     await fs.promises.unlink(file.path).catch(() => {})
   }
 }
 
-/**
- * Единое правило: из URL оригинала получить URL миниатюры.
- * Поддерживает новый формат (full-/thumb-) и старый (thumb_).
- */
 export function thumbFromUrl(url: string): string {
   if (!url) return url
 
@@ -72,4 +78,20 @@ export function thumbFromUrl(url: string): string {
   }
 
   return url
+}
+
+export async function deleteImageFilesByUrls(urls: string[]): Promise<void> {
+  for (const url of urls) {
+    if (!url) continue
+
+    const filename = path.basename(url)
+    if (!filename) continue
+
+    const fullPath = path.join(UPLOAD_DIR, filename)
+
+    // защита от path traversal: путь должен быть строго внутри UPLOAD_DIR
+    if (!fullPath.startsWith(UPLOAD_DIR + path.sep)) continue
+
+    await fs.promises.unlink(fullPath).catch(() => {})
+  }
 }
