@@ -14,27 +14,23 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         run: |
+          SSH_USER=$(printf '%s' "$SSH_USER" | tr -d '\r\n[:space:]')
+          SSH_HOST=$(printf '%s' "$SSH_HOST" | tr -d '\r\n[:space:]')
+          echo "USER_LEN=${#SSH_USER} HOST_LEN=${#SSH_HOST}"
+
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-
-          echo "=== Отпечаток ключа из секрета ==="
           ssh-keygen -lf ~/.ssh/deploy_key
 
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-          ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" << 'EOF'
+          ssh -vvv -T -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" << 'EOF'
           set -e
           cd /var/www/vzaimno
           git pull origin main
-
           cd /var/www/vzaimno/backend
-          npm install
-          npm run build
-          pm2 restart vzaimno-backend
-
+          npm install && npm run build && pm2 restart vzaimno-backend
           cd /var/www/vzaimno/frontend
-          npm install
-          npm run build
-          systemctl reload caddy
+          npm install && npm run build && systemctl reload caddy
           EOF
