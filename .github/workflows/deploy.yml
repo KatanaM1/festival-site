@@ -9,21 +9,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            cd /var/www/vzaimno
-            git pull origin main
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
 
-            cd /var/www/vzaimno/backend
-            npm ci
-            npm run build
-            pm2 restart vzaimno-backend
+          echo "=== Отпечаток ключа из секрета ==="
+          ssh-keygen -lf ~/.ssh/deploy_key
 
-            cd /var/www/vzaimno/frontend
-            npm ci
-            npm run build
-            systemctl reload caddy
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+          ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" << 'EOF'
+          set -e
+          cd /var/www/vzaimno
+          git pull origin main
+
+          cd /var/www/vzaimno/backend
+          npm install
+          npm run build
+          pm2 restart vzaimno-backend
+
+          cd /var/www/vzaimno/frontend
+          npm install
+          npm run build
+          systemctl reload caddy
+          EOF
