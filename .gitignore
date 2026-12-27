@@ -31,3 +31,9 @@ uploads/
 # IDE
 .vscode/
 .idea/
+
+*.tar.gz
+gha_vps_key
+gha_vps_key.pub
+*.key
+*.pem
