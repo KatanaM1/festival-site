@@ -25,10 +25,11 @@ jobs:
 
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-          ssh -vvv -T -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" << 'EOF'
+          ssh -T -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" << 'EOF'
           set -e
           cd /var/www/vzaimno
-          git pull origin main
+          git fetch origin main
+          git reset --hard origin/main
           cd /var/www/vzaimno/backend
           npm install && npm run build && pm2 restart vzaimno-backend
           cd /var/www/vzaimno/frontend
